@@ -20,6 +20,7 @@ test('Pages publishes only web assets and catalog metadata under the project URL
   ])
   const html=await readFile(join(out,'index.html'),'utf8')
   assert.equal(html,await readFile(join(out,'manga/index.html'),'utf8'))
+  assert.match(html,/<nav>.*<a [^>]*href="http:\/\/127\.0\.0\.1:4177\/manga"[^>]*>Open local reader ↗<\/a>.*<\/nav>/)
   assert.doesNotMatch(html,/\/local\/|\/downloads|(?:href="|src="|url\()\/(?!inkfold\/)/)
   assert.match(html,/<script src="\/inkfold\/pages.js"><\/script><script src="\/inkfold\/client.js">/)
   const data=JSON.parse(await readFile(join(out,'manga/catalog.json'),'utf8'))

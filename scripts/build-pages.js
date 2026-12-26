@@ -13,7 +13,8 @@ export async function buildPages(out) {
   const html=(await readFile(join(source,'index.html'),'utf8'))
     .replace('<meta charset="UTF-8">','<meta charset="UTF-8"><meta name="referrer" content="no-referrer">')
     .replaceAll('/manga/',base+'manga/')
-    .replace('<button id="recent"', '<button hidden id="recent"')
+    .replace('<button id="recent"',
+      '<a class="black" href="http://127.0.0.1:4177/manga" rel="noreferrer" style="padding:10px 15px;text-decoration:none;white-space:nowrap">Open local reader ↗</a><button hidden id="recent"')
     .replace(/<a href="\/downloads"[^>]*>Downloads<\/a>/,
       '<span style="margin-left:auto">Web catalog · Read in the local app</span>')
     .replace('<script src="/local/client.js"></script>',

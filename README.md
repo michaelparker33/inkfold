@@ -1,6 +1,8 @@
 # Inkfold
 
-[Browse Inkfold on GitHub Pages](https://michaelparker33.github.io/inkfold/) · [Open the reader on this computer](http://127.0.0.1:4177/manga#)
+**[Open local reader ↗](http://127.0.0.1:4177/manga)** · [Browse the public catalog](https://michaelparker33.github.io/inkfold/)
+
+The local link opens Inkfold on the device you're using. On your Mac, double-click **Open Inkfold.command** if the reader is stopped.
 
 The public website supports search, filters, title details, and a Saved list in your browser. Chapter reading requires the local app running on the same device. Select a title and chapter, then choose **Open local reader**. The public catalog and local app keep separate browser settings.
 
