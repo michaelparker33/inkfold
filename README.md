@@ -1,6 +1,6 @@
 # Inkfold
 
-A private, local manga reader. The project includes the reader, catalog, and interface assets. Downloaded chapters, cached covers, private image lists, logs, and browser settings stay out of Git.
+A local manga reader. The project includes the reader, catalog, and interface assets. Downloaded chapters, cached covers, private image lists, logs, and browser settings stay out of Git.
 
 ## Run the reader
 
@@ -14,7 +14,7 @@ npm start
 
 Open [Inkfold](http://127.0.0.1:4177/manga#) in a browser on the same machine. No dependencies need installing. On macOS you can also double-click **Open Inkfold.command**. Leave the terminal open while reading and press Control-C to stop.
 
-GitHub stores this repository privately. The reader needs its Node.js server for chapter lookups and image delivery. It listens on the loopback interface only. A fresh clone starts with zero downloaded chapters.
+The GitHub repository is public. The reader runs on your computer and uses its Node.js server for chapter lookups and image delivery. It listens on the loopback interface only. A fresh clone starts with zero downloaded chapters.
 
 ## Reading without growing the library
 
