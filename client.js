@@ -1,4 +1,5 @@
 const $=i=>document.getElementById(i),get=k=>JSON.parse(localStorage.getItem('inkfold-'+k)||'{}'),put=(k,o)=>localStorage.setItem('inkfold-'+k,JSON.stringify(o))
+const webCatalog=globalThis.inkfoldCatalog
 let data=[],mode='All',fav=get('saved'),mem=get('mem'),active,gen=0,scroll=0,reading=false
 let selected=new Set(),offset=0,limit=36,last=[],busy,bookmap=new Map()
 const find=id=>bookmap.get(String(id)),label=x=>x.name
@@ -73,6 +74,7 @@ async function route(){
  reading=false
  $('home').hidden=!!active;$('reader').hidden=!active
  if(!active){draw();scrollTo(0,scroll);return}
+ if(webCatalog)return webCatalog.details(active,n)
  let x=active
  if(!x.checked||Date.now()-x.checked>300000){
  $('title').textContent=x.name
@@ -139,13 +141,13 @@ async function route(){
  $('end').hidden=!ok;if(!restored&&y&&scrollY<30)scrollTo(0,y);if(ok)remember()
 }
 async function init(){
- const [seeds,db]=await Promise.all(['/manga/library','/manga/catalog'].map(async url=>(await fetch(url)).json()))
+ const [seeds,db]=webCatalog ? [[],await webCatalog.load()] : await Promise.all(['/manga/library','/manga/catalog'].map(async url=>(await fetch(url)).json()))
  const seed=new Map(seeds.map(x=>[x.id,x]))
  const genres=new Set()
  data=db.map(([id,name,path,tags,kind,status,ch,pop,aka,provider,lang='en'])=>{
  for(let t of tags)if(!['Manga','Manhwa','Manhua'].includes(t))genres.add(t)
  const item=seed.get(id)||{}
- const x={...item,id,name,lang,provider:provider==='D'?'MangaDex':provider==='K'?'Auto':'',cover:'/local/cover/'+id,tags,kind,status,ch:item.B?.nums.at(-1)||ch,pop,key:clean([name,...aka,id=='11'?'наруто':id=='13'?'ван пис':''].join('|'))}
+ const x={...item,id,name,lang,provider:provider==='D'?'MangaDex':provider==='K'?'Auto':'',cover:webCatalog?path:'/local/cover/'+id,tags,kind,status,ch:item.B?.nums.at(-1)||ch,pop,key:clean([name,...aka,id=='11'?'наруто':id=='13'?'ван пис':''].join('|'))}
  bookmap.set(id,x);return x})
  for(const l of [...new Set(data.map(x=>x.lang))].sort())if(l!=='en')$('lang').add(new Option(l.toUpperCase(),l))
  for(let state of ['Hiatus','Cancelled'])$('state').add(new Option(state,state))

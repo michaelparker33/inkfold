@@ -1,6 +1,10 @@
 # Inkfold
 
-A local manga reader. The project includes the reader, catalog, and interface assets. Downloaded chapters, cached covers, private image lists, logs, and browser settings stay out of Git.
+[Browse Inkfold on GitHub Pages](https://michaelparker33.github.io/inkfold/) · [Open the reader on this computer](http://127.0.0.1:4177/manga#)
+
+The public website supports search, filters, title details, and a Saved list in your browser. Chapter reading requires the local app running on the same device. Select a title and chapter, then choose **Open local reader**. The public catalog and local app keep separate browser settings.
+
+Inkfold is a local manga reader. The project includes the reader, catalog, and interface assets. Downloaded chapters, cached covers, private image lists, logs, and browser settings stay out of Git.
 
 ## Run the reader
 
@@ -55,3 +59,8 @@ Bookmarks, history and language live in this browser at this exact address. They
 - `server.js` serves the captured page from loopback and handles the original reader API routes. `mirror.js` manages the local files. `mangadex.js` and `mangakatana.js` handle public chapter lists and image delivery.
 - `npm run check` checks syntax. `npm test` runs the offline and simulated online tests without contacting the site. `npm run verify -- --shelf` checks the first shelf against the files on disk.
 - `npm run import -- covers 108` fills in missing covers from the first three pages. The separate one-time chapter import takes previously obtained book and page JSON from `.inspect/incoming/{book,pages}`. Normal reading needs no import or temporary files.
+
+
+## Build the GitHub Pages catalog
+
+Run `npm run build:pages -- <new-directory>` with an unused output path. Serve the result at `/inkfold/`. The `gh-pages` branch contains only that directory's contents, including an alias at `/inkfold/manga/`. Rebuild it after changing the catalog or client. Cover images load from remote hosts. The build reads the checked-in catalog and seed metadata and never consults a running server or a cache directory.

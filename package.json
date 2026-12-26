@@ -7,8 +7,9 @@
   },
   "scripts": {
     "start": "node server.js",
+    "build:pages": "node scripts/build-pages.js",
     "test": "node --test",
-    "check": "node --check server.js && node --check mangadex.js && node --check mangakatana.js && node --check mirror.js && node --check import.js && node --check client.js && node --check archive.js && node --check library.js && node --check plan.js && node --check saved.js && node --check verify.js",
+    "check": "node --check scripts/build-pages.js && node --check pages.js && node --check server.js && node --check mangadex.js && node --check mangakatana.js && node --check mirror.js && node --check import.js && node --check client.js && node --check archive.js && node --check library.js && node --check plan.js && node --check saved.js && node --check verify.js",
     "import": "node import.js",
     "verify": "node verify.js",
     "archive": "node archive.js",
