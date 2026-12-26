@@ -1,0 +1,10 @@
+.inspect/
+cache/
+*.log
+.DS_Store
+.env
+.env.*
+node_modules/
+__pycache__/
+*.pem
+*.key

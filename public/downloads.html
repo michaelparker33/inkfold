@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads · Inkfold</title>
+<link rel="icon" href="/manga/leaf.svg">
+<style>
+@font-face{font-family:Geist;src:url(/manga/geist.woff2)}
+@font-face{font-family:Title;src:url(/manga/geist-title.woff2);font-weight:700}
+*{box-sizing:border-box}
+body{font:15px/1.5 Geist,Arial,sans-serif;background:#f8f7f2;color:#1b1b19;margin:0 auto;width:min(1150px,91vw)}
+nav,section,header,.status,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav{height:80px;border-bottom:1px solid #dcdad4}
+.logo{font:700 29px Title;letter-spacing:-1.9px;display:flex;align-items:center;gap:9px}
+a{color:inherit;text-decoration:none}
+a:hover{color:#b7321b}
+h1,h2,h3,p{margin:0}
+h1{font:700 clamp(42px,6vw,74px)/1 Title;letter-spacing:-.065em;margin:42px 0 25px}
+h1 span{color:#e7442d}
+h2{font:700 30px/1.2 Title;letter-spacing:-.05em}
+h3{font:700 18px/1.35 Title;letter-spacing:-.03em;overflow-wrap:anywhere}
+.status{padding:26px 30px;border-radius:20px;background:#21211f;color:white;display:block}
+#state{font:700 12px monospace;letter-spacing:.09em;text-transform:uppercase;color:#ffb295}
+#active{font:700 25px/1.25 Title;letter-spacing:-.03em;margin:10px 0 2px;overflow-wrap:anywhere}
+#info{font-size:14px;color:#ddddd9}
+progress{width:100%;height:7px;display:block;appearance:none;margin:16px 0 0;border:0;border-radius:6px;background:#565652;overflow:hidden}
+progress::-webkit-progress-bar{background:#565652}
+progress::-webkit-progress-value{background:#f55b3c;border-radius:6px}
+progress::-moz-progress-bar{background:#f55b3c}
+[hidden]{display:none!important}
+#numbers{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 34px;border-bottom:1px solid #dcdad4;padding-bottom:24px}
+small{font-size:13px;color:#655f59}
+strong{display:block;font:700 clamp(23px,3vw,34px)/1.25 Title;letter-spacing:-.045em}
+section{margin:14px 0;flex-wrap:wrap}
+input{font:inherit;background:white;border:1px solid #dcdad4;padding:10px 15px;border-radius:30px;width:min(100%,270px)}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+article{display:flex;gap:14px;border-top:1px solid #dcdad4;padding:18px 0}
+article img{background:#e8e6dc;border-radius:7px;width:68px;height:96px;object-fit:cover;flex:none}
+article div{min-width:0}
+article a,.more{display:inline-block;font:inherit;font-size:13px;border:1px solid #d6d4cd;padding:6px 12px;border-radius:18px;margin:8px 6px 0 0}
+.more{cursor:pointer;color:white;background:#21211f}
+#note{margin-top:9px;font-size:14px;color:#675f55}
+footer{padding:28px 0 40px;color:#655f59;font-size:13px}
+@media(max-width:700px){#list{grid-template-columns:1fr}nav{height:65px}.logo{font-size:24px}.status{padding:20px}#numbers{grid-template-columns:1fr 1fr;gap:15px}input{width:100%}h1{margin-top:28px}h2{font-size:26px}}
+</style>
+<nav><a href="/manga" class="logo"><img width="34" height="34" src="/manga/leaf.svg" alt="">Inkfold</a><a href="/manga">Browse all titles →</a></nav>
+<main>
+<h1>Downloads<span>.</span></h1>
+<div class="status">
+  <div id="state">Checking this Mac</div>
+  <p id="active" role="status">Loading library…</p>
+  <p id="info"></p>
+  <progress id="progress" aria-label="Pages saved in this chapter" hidden></progress>
+</div>
+<p id="note"></p>
+<div id="numbers"></div>
+<section><h2>Ready to read</h2><input type="search" placeholder="Find a downloaded title" aria-label="Find a downloaded title"></section>
+<div id="list"></div>
+<button class="more" id="more" hidden>Show more</button>
+</main>
+<footer id="footer"></footer>
+<script>
+const el=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US'), query=document.querySelector('input')
+let series=[],last='',limit=60
+function render(){
+ const items=series.filter(s=>s.name.toLowerCase().includes(query.value.trim().toLowerCase()))
+ const nodes=items.slice(0,limit).map(s=>{
+   const card=document.createElement('article'),cover=document.createElement('img'),body=document.createElement('div')
+   const title=document.createElement('h3')
+   title.textContent=s.name
+   cover.alt=''
+   cover.loading='lazy'
+   cover.onerror=()=>cover.hidden=true
+   cover.src='/local/cover/'+s.id
+   body.append(title)
+   for(const n of s.nums){
+     const link=document.createElement('a')
+     link.href='/manga#'+s.id+'/B/'+n
+     link.textContent='Ch. '+n
+     link.setAttribute('aria-label',s.name+' chapter '+n)
+     body.append(link)
+   }
+   card.append(cover,body)
+   return card
+ })
+ el('list').replaceChildren(...nodes)
+ if(!nodes.length)el('list').textContent=series.length?'No matching downloads.':'Completed chapters will appear here.'
+ el('more').hidden=limit>=items.length
+}
+query.oninput=()=>{limit=60;render()}
+el('more').onclick=()=>{limit+=60;render()}
+async function refresh(){
+ try{
+   const r=await fetch('/local/archive.json')
+   if(!r.ok)throw Error()
+   const s=await r.json(),c=s.current,live=s.phase==='running'
+   el('state').textContent=live?(c?'Downloading chapter':'Updating library'):'Streaming on demand'
+   el('active').textContent=c?c.title+' · Ch. '+c.chapter:live?'Saving covers':'Automatic downloads are off'
+   el('info').textContent=live?(c?fmt(c.saved)+' of '+fmt(c.pages)+' pages saved · ':'')+fmt(s.freeGiB)+' GiB free'+(s.reserveGiB?' · '+s.reserveGiB+' GiB reserved':''):'Saved chapters work offline. New pages and covers load over the internet without being saved.'
+   el('progress').hidden=!c
+   if(c){el('progress').max=c.pages;el('progress').value=c.saved}
+   el('note').textContent=live?[s.pausedSources?fmt(s.pausedSources)+' source(s) paused. Other sources continue.':'',s.failed?fmt(s.failed)+' transfer errors this run.':''].join(' ').trim():''
+   const stats=[[s.series.length,'Titles on this Mac'],[s.chapters,'Chapters ready'],[s.pages,'Pages ready'],live?[s.queued,'Chapters pending']:[s.covers,'Covers saved']]
+   el('numbers').replaceChildren(...stats.map(([n,label])=>{
+     const box=document.createElement('div'),value=document.createElement('strong'),name=document.createElement('small')
+     value.textContent=fmt(n);name.textContent=label;box.append(value,name);return box
+   }))
+   el('footer').textContent=live?fmt(s.covers)+' covers saved · '+fmt(s.catalog)+' catalog titles. Pending counts include only chapters with a page list.':fmt(s.catalog)+' catalog titles. Online availability depends on the source.'
+   const key=JSON.stringify(s.series)
+   if(last!==key){last=key;series=s.series;render()}
+ }catch{
+   el('state').textContent='Disconnected'
+   el('active').textContent='Waiting for the local server…'
+   el('info').textContent=''
+   el('progress').hidden=true
+ }
+ setTimeout(refresh,5000)
+}
+refresh()
+</script>
+</html>

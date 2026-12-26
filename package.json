@@ -1,0 +1,19 @@
+{
+  "name": "inkfold-local",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check mangadex.js && node --check mangakatana.js && node --check mirror.js && node --check import.js && node --check client.js && node --check archive.js && node --check library.js && node --check plan.js && node --check saved.js && node --check verify.js",
+    "import": "node import.js",
+    "verify": "node verify.js",
+    "archive": "node archive.js",
+    "archive:plan": "node plan.js",
+    "archive:status": "node --input-type=module -e \"import {inventory} from './library.js';const {series,...stats}=await inventory();console.log({titles:series.length,...stats})\"",
+    "archive:ingest": "python3 ingest.py"
+  }
+}
