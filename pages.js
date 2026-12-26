@@ -25,7 +25,7 @@ globalThis.inkfoldCatalog={
       <div style="border-top:1px solid #ffffff30;padding-top:22px">
         <strong>Read in Inkfold on this device</strong>
         <p style="color:#d4d4d0;margin:8px auto 16px;max-width:44ch">This web catalog lists titles only. To read chapters, start Open Inkfold.command or run <code>npm start</code> in your Inkfold folder.</p>
-        <label>Chapter <input style="font:inherit;width:6em;padding:6px;border-radius:6px;border:none" type="text" inputmode="decimal" maxlength="12"></label>
+        <label>Chapter <input style="font:inherit;width:6em;padding:6px;border-radius:6px;border:none;color:#191918;background:#fff" type="text" inputmode="decimal" maxlength="12"></label>
         <a style="display:inline-block;margin:8px;color:#ffaf91;text-underline-offset:4px" rel="noreferrer">Open local reader →</a>
       </div>`
     const node=sel=>panel.querySelector(sel)
